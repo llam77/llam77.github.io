@@ -17,14 +17,14 @@ small{color:#56635d}
 @media(max-width:640px){.try{grid-template-columns:minmax(0,1fr)}.box{min-height:0}h1{font-size:28px}}
 </style></head><body><main>
 <h1>影張街景相，認出香港邊一度</h1>
-<p>上載一張在香港街上拍攝的相片，系統會找出它在哪裏拍攝。項目仍在開發，辨認功能需要街景 API 才能完成。</p>
+<p>上載一張在香港街上拍攝的相片，系統會找出它在哪裏拍攝。項目仍在開發。</p>
 
 <div class="try">
 <section class="box" id="drop"><h2><label for="file">你的街景相</label></h2>
 <input type="file" id="file" accept="image/*"><br><small>可拍照、選擇或拖放圖片。目前相片只在你的瀏覽器內預覽，不會傳送到任何伺服器。</small>
 <img id="pic" alt="你所選的街景相預覽" hidden></section>
 <section class="box"><h2>拍攝地點</h2><p id="msg" role="status"></p>
-<p>辨認功能尚未啟用。取得 Streetscape 360 API 權限並完成開發後，結果會在這裏顯示。</p></section>
+<p>辨認功能尚未啟用。完成開發後，結果會在這裏顯示。</p></section>
 </div>
 
 <h2>計劃運作方式</h2>
@@ -32,12 +32,9 @@ small{color:#56635d}
 <li>系統將相片與香港街景影像比對，找出相似的地點。</li>
 <li>系統顯示最有可能的拍攝位置，並附上該處街景供用戶核對。</li></ol>
 
-<h2>為何需要 Streetscape 360 API</h2>
-<p>要認出相片在哪裏拍攝，系統需要有位置資料的香港街景影像作比對。本項目希望使用地政總署的 Streetscape 360 作為影像來源。</p>
-
 <section lang="en"><h2>About this project</h2>
 <p>Take or upload a street photo, and the system will identify where in Hong Kong it was taken. The project is in development and recognition is not yet active.</p>
-<p>To find a location, a photo must be compared with street-level images whose positions are known. We are seeking access to the Lands Department's Streetscape 360 API as the source of those images. The system would then show the most likely location, with the matching street view for the user to check.</p></section>
+<p>The system will compare the photo with street views of Hong Kong, then show the most likely location with a matching street view for the user to check.</p></section>
 </main><script>
 const f=document.getElementById('file'),d=document.getElementById('drop'),pic=document.getElementById('pic'),msg=document.getElementById('msg');let url;
 function show(x){if(url)URL.revokeObjectURL(url);url=null;pic.hidden=true;msg.textContent='';if(!x)return;if(!x.type.startsWith('image/')){msg.textContent='請選擇圖片檔案。';return}url=URL.createObjectURL(x);pic.src=url}
